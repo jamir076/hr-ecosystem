@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* HR Ecosystem — Liquid Glass Dark design system.
+   All colours are HSL triplets so Tailwind can apply opacity (bg-primary/20). */
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    --background: 228 28% 5%;            /* near-black canvas, as in v1 */
+    --foreground: 0 0% 100%;
+    --muted: 222 22% 13%;
+    --muted-foreground: 220 15% 68%;
+    --border: 222 18% 20%;
+    --ring: 219 100% 70%;
+
+    /* Glass surfaces */
+    --glass-primary: 222 24% 10%;
+    --glass-secondary: 222 20% 14%;
+    --glass-border: 222 18% 22%;
+
+    /* Brand */
+    --primary: 226 100% 70%;
+    --primary-glow: 219 100% 80%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 282 85% 68%;
+    --accent-glow: 280 100% 80%;
+
+    /* Status */
+    --success: 142 55% 50%;
+    --warning: 38 95% 60%;
+    --danger: 0 84% 64%;
+
+    --radius: 1rem;
+
+    --shadow-glass: 0 8px 32px hsl(220 30% 5% / 0.4);
+    --shadow-glow: 0 0 30px hsl(var(--primary) / 0.3);
+    --shadow-soft: 0 4px 20px hsl(220 30% 5% / 0.3);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply min-h-screen bg-background font-sans text-foreground antialiased;
+    background-image:
+      radial-gradient(circle at 20% 50%, hsl(var(--primary) / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, hsl(var(--accent) / 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 80%, hsl(var(--primary) / 0.05) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: hsl(var(--glass-primary) / 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border) / 0.3);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-nav {
+    background: hsl(222 24% 9% / 0.92);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* The signature v1 element: gradient pill for the active item / primary icon. */
+  .brand-gradient {
+    background-image: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
+  }
+  .brand-glow {
+    box-shadow: 0 6px 28px -6px hsl(var(--accent) / 0.55);
+  }
+
+  /* Row cards used for every list (employees, requests, documents). */
+  .row-card {
+    @apply rounded-xl border border-white/[0.04] bg-white/[0.025] p-4 transition-colors hover:bg-white/[0.045];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

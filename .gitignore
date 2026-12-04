@@ -1,0 +1,21 @@
+# dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# environment — never commit real keys
+.env
+.env.*
+!.env.example
+
+# Supabase local state
+supabase/.branches/
+supabase/.temp/
+supabase/functions/.env
+
+# editors & OS
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
